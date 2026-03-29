@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Javascript Web Output #3</title>
+		<style>
+			body {
+				font-family: Arial, sans-serif;
+				margin: 24px;
+				color: #111;
+			}
+
+			h1 {
+				margin: 0 0 12px;
+				font-size: 2rem;
+			}
+
+			.controls {
+				margin-bottom: 12px;
+			}
+
+			button {
+				font-size: 12px;
+				padding: 2px 6px;
+				margin-right: 4px;
+				cursor: pointer;
+			}
+
+			.api-link {
+				margin: 0 0 12px;
+				font-size: 14px;
+			}
+
+			table {
+				border-collapse: collapse;
+				width: 100%;
+				max-width: 900px;
+			}
+
+			th,
+			td {
+				border: 1px solid #555;
+				padding: 6px 10px;
+				font-size: 14px;
+			}
+
+			th {
+				text-align: center;
+				background: #f2f2f2;
+			}
+
+			td:nth-child(1),
+			td:nth-child(2),
+			td:nth-child(4) {
+				text-align: center;
+				white-space: nowrap;
+			}
+
+			.status-complete {
+				color: green;
+				font-weight: bold;
+			}
+
+			.status-pending {
+				color: red;
+				font-weight: bold;
+			}
+
+			.message {
+				margin-top: 12px;
+				font-size: 14px;
+			}
+		</style>
+	</head>
+	<body>
+		<h1>Javascript Web Output #3</h1>
+
+		<div class="controls">
+			<button id="loadBtn" type="button">Load data from the API</button>
+			<button id="clearBtn" type="button">Clear Table</button>
+		</div>
+
+		<p class="api-link">
+			API:
+			<a
+				href="https://jsonplaceholder.typicode.com/todos/"
+				target="_blank"
+				rel="noopener noreferrer"
+			>
+				https://jsonplaceholder.typicode.com/todos/
+			</a>
+		</p>
+
+		<table id="todoTable" hidden>
+			<thead>
+				<tr>
+					<th>User ID</th>
+					<th>Task ID</th>
+					<th>Title</th>
+					<th>Status</th>
+				</tr>
+			</thead>
+			<tbody></tbody>
+		</table>
+
+		<p id="message" class="message" aria-live="polite"></p>
+
+		<script src="script.js"></script>
+	</body>
+</html>
