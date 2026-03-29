@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Javascript Web Output #2</title>
+		<style>
+			:root {
+				font-family: Arial, sans-serif;
+				color: #111;
+			}
+
+			body {
+				margin: 24px;
+			}
+
+			h1 {
+				margin: 0 0 12px;
+				font-size: 2.2rem;
+			}
+
+			.form-grid {
+				display: grid;
+				grid-template-columns: auto 180px;
+				gap: 4px 10px;
+				align-items: center;
+				width: fit-content;
+			}
+
+			label {
+				font-size: 13px;
+			}
+
+			input,
+			select,
+			button {
+				font-size: 12px;
+				font-family: inherit;
+			}
+
+			input,
+			select {
+				width: 100%;
+				box-sizing: border-box;
+			}
+
+			.actions {
+				margin-top: 8px;
+				display: flex;
+				gap: 6px;
+			}
+
+			fieldset {
+				margin: 14px 0 0;
+				padding: 6px 8px 10px;
+				max-width: 860px;
+			}
+
+			.records-empty {
+				margin: 0;
+				color: #c33;
+				font-size: 12px;
+			}
+
+			table {
+				border-collapse: collapse;
+				font-size: 12px;
+				margin-top: 4px;
+			}
+
+			th,
+			td {
+				border: 1px solid #888;
+				padding: 4px 8px;
+				text-align: left;
+			}
+
+			th {
+				background: #f2f2f2;
+			}
+
+			.controls {
+				margin-top: 8px;
+				display: flex;
+				flex-wrap: wrap;
+				gap: 6px;
+				align-items: center;
+				font-size: 12px;
+			}
+
+			.controls select {
+				width: auto;
+				min-width: 110px;
+			}
+
+			.hidden {
+				display: none;
+			}
+
+			.message {
+				margin-top: 10px;
+				font-size: 12px;
+				min-height: 16px;
+			}
+		</style>
+	</head>
+	<body>
+		<h1>Javascript Web Output #2</h1>
+
+		<form id="recordForm">
+			<div class="form-grid">
+				<label for="firstName">First Name:</label>
+				<input id="firstName" name="firstName" type="text" required />
+
+				<label for="middleName">Middle Name:</label>
+				<input id="middleName" name="middleName" type="text" required />
+
+				<label for="lastName">Last Name:</label>
+				<input id="lastName" name="lastName" type="text" required />
+
+				<label for="age">Age:</label>
+				<input
+					id="age"
+					name="age"
+					type="text"
+					inputmode="numeric"
+					pattern="[0-9]+"
+					required
+				/>
+			</div>
+
+			<div class="actions">
+				<button id="submitBtn" type="submit">Insert</button>
+				<button id="clearFormBtn" type="button">Clear</button>
+			</div>
+		</form>
+
+		<fieldset>
+			<legend>Records</legend>
+			<p id="emptyState" class="records-empty">No Records...</p>
+
+			<table id="recordsTable" class="hidden">
+				<thead>
+					<tr>
+						<th>First Name</th>
+						<th>Middle Name</th>
+						<th>Last Name</th>
+						<th>Age</th>
+						<th>Action</th>
+					</tr>
+				</thead>
+				<tbody></tbody>
+			</table>
+		</fieldset>
+
+		<div class="controls">
+			<button id="clearRecordsBtn" type="button">Clear Records</button>
+
+			<label for="sortField">Sort by:</label>
+			<select id="sortField">
+				<option value="">Please select</option>
+				<option value="firstName">First Name</option>
+				<option value="lastName">Last Name</option>
+			</select>
+
+			<select id="sortDirection">
+				<option value="">Please select</option>
+				<option value="asc">A-Z</option>
+				<option value="desc">Z-A</option>
+			</select>
+
+			<button id="saveBtn" type="button">Save to Local Storage</button>
+		</div>
+
+		<p id="message" class="message" aria-live="polite"></p>
+
+		<script src="script.js"></script>
+	</body>
+</html>
